@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動画ページ</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080808;
+  color: white;
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.player {
+  width: min(90%, 380px);
+  aspect-ratio: 9 / 16;
+  background: linear-gradient(145deg,#292929,#080808);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+}
+.play {
+  width: 85px;
+  height: 85px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: black;
+  font-size: 38px;
+  cursor: pointer;
+}
+p { color: #ccc; }
+a {
+  color: white;
+  background: #fe2c55;
+  padding: 14px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+<div class="player">
+  <h2>動画ページ</h2>
+  <button class="play" onclick="playVideo()">▶</button>
+  <p id="message">再生ボタンを押して動画を見よう</p>
+  <div id="link" hidden>
+    <a href="#" onclick="alert('動画のリンクを設定してください')">
+      動画を見る
+    </a>
+  </div>
+</div>
+<script>
+function playVideo() {
+  document.getElementById("message").textContent =
+    "動画を再生するには動画リンクを設定してください。";
+}
+</script>
+</body>
+</html>
