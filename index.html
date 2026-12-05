@@ -4,9 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>動画ページ</title>
+<title>動画風ページ</title>
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -21,16 +23,15 @@ body {
 .player {
   width: 100%;
   max-width: 420px;
-  aspect-ratio: 9 / 16;
+  height: 100vh;
+  max-height: 750px;
   position: relative;
   overflow: hidden;
-  background: #222;
-}
 
-.player img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  /* 背景画像 */
+  background-image: url("thumbnail.png");
+  background-size: cover;
+  background-position: center;
 }
 
 .play {
@@ -57,13 +58,21 @@ body {
 }
 </style>
 </head>
-<body>
 
+<body>
 <div class="player">
-  <img src="thumbnail.png" alt="動画風サムネイル">
-  <button class="play" onclick="alert('これは動画風の画面です')">▶</button>
-  <div class="caption">動画風プレビュー</div>
+  <button class="play" onclick="goToLink()">▶</button>
+  <div class="caption">タップしてリンクを開く</div>
 </div>
+
+<script>
+// ▼ここに移動先のURLを入れる
+const destinationLink = "https://example.com";
+
+function goToLink() {
+  window.location.href = destinationLink;
+}
+</script>
 
 </body>
 </html>
